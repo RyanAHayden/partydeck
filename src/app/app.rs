@@ -137,6 +137,12 @@ impl eframe::App for PartyApp {
     }
 
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
+        if ctx.input(|i| i.viewport().fullscreen) == Some(true) {
+            let height = ctx.screen_rect().height();
+            if (height - 560.0).abs() > 1.0 {
+                ctx.set_zoom_factor(ctx.zoom_factor() * height / 560.0);
+            }
+        }
         egui::TopBottomPanel::top("menu_nav_panel").show(ctx, |ui| {
             if self.task.is_some() {
                 ui.disable();
